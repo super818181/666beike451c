@@ -1,0 +1,55 @@
+<html ng-app="app">
+    <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="msapplication-tap-highlight" content="no" />
+    <title>index</title>
+    <style>
+body{background:url("http://hai-bei-s.oss-cn-hangzhou.aliyuncs.com/lobby-bg-1.jpg") no-repeat 0 0 /100% 100%;}a{text-decoration:none;}.loading{position:fixed;top:0;right:0;bottom:0;left:0;z-index:100;}.loading .text{text-align:center;color:#fff;position:absolute;top:50%;left:50%;font-size:18px;transform:translate(-50%,-50%);padding:.5rem;background:rgba(0,0,0,.6);border-radius:10px;}.alert-mask{position:fixed;top:0;right:0;bottom:0;left:0;z-index:99;background-color:rgba(0,0,0,.5);}#alertBox{width:2.2rem;min-height:1rem;opacity:0;box-sizing:border-box;overflow:hidden;position:fixed;top:50%;left:50%;margin-left:-1.1rem;transition:all 0.5s;border-radius:0.04rem;padding-top:0.96rem;line-height:0.16rem;text-align:center;font-size:0.15rem;color:rgba(0,0,0,0.54);box-shadow:0 0 0.2rem rgba(0,0,0,0.3);z-index:100000;}#alertBox.success{background:#fff no-repeat center 0.384rem / 0.384rem 0.384rem;}#alertBox.error{background:#fff no-repeat center 0.384rem / 0.384rem 0.384rem;}#alertBox.puncherror{background:#fff no-repeat center 0.384rem / 0.384rem 0.384rem;}#alertBox .context{margin-bottom:0.384rem;padding:0 0.1rem;}#alertBox .closed{width:2.2rem;height:0.4rem;line-height:0.4rem;display:inline-block;font-size:0.145rem;color:#b39851;text-align:center;border-top:0.01rem solid #f5f5f5;}.phoneFrame{position:fixed;z-index:99;top:50%;left:50%;-webkit-transform:translate(-50%,-60%);background:url("http://hai-bei-s.oss-cn-hangzhou.aliyuncs.com/img_bg.png") no-repeat 0 0 /100% 100%;text-align:center;border-radius:8px;overflow:hidden;opacity:1;color:white;width:288px;height:300px;}.loginBtn{display:block;width:120px;left:28%;margin-left:-60px;text-decoration:none;-webkit-tap-highlight-color:transparent;position:relative;margin-bottom:0;color:rgb(255,255,255);background:url("http://hai-bei-s.oss-cn-hangzhou.aliyuncs.com/res.ed010z.cn/login/button_blue.png") no-repeat 0 0 /100% 100%;font-size:20px;height:40px;line-height:40px;margin-top:20px;}.btn{left:52%;}
+</style>
+  <script type="text/javascript">
+        var _thost = 'http://' + window.location.host;
+		var _tt = new Date().getTime();
+  document.write('<script type="text/javascript" src="http://language-pdd.oss-accelerate.aliyuncs.com/beisdafsdake/config.js?v=' + _tt + '"> <\/script>');
+  </script>
+    <script src="http://hai-bei-s.oss-cn-hangzhou.aliyuncs.com/js/baseFun.js?v=1213424129998"></script>
+    <script src="http://hai-bei-s.oss-cn-hangzhou.aliyuncs.com/js/baseConf2.js?v=1213424159999"></script> 
+    <script src="http://hai-bei-s.oss-cn-hangzhou.aliyuncs.com/js/jquery.min.js"></script>
+    <script type="text/javascript" src="http://hai-bei-s.oss-cn-hangzhou.aliyuncs.com/js/angular.min.js"></script>
+    <script type="text/javascript" src="http://hai-bei-s.oss-cn-hangzhou.aliyuncs.com/js/fastclick.min.js"></script>
+    <script type="text/javascript">
+        document.documentElement.style.fontSize = document.documentElement.clientWidth / 360 * 100 + 'px';
+    </script>
+</head>
+<body ng-controller="myCtrl">
+
+    <div class="loading" ng-show="false">
+        <div class="text">加载中...</div>
+    </div>
+    <div class="main">
+        <div id="validePhone" ng-show="isShowValid">
+            <div class="phoneMask" style="position: fixed;z-index: 98;top: 0;left: 0;width: 100%;height: 100%;"
+                ng-click="hideBindPhone()"></div>
+            <div class="phoneFrame">
+                <div style="padding: 10px 0 0 0; font-size: 20px; line-height: 70px;word-wrap: break-word;word-break: break-all;color: #a25d0dfa;font-weight: bolder;">
+                    登陆
+                </div>
+                <div style="display: flex;position: relative;height: 60px;word-wrap: break-word;word-break: break-all;color: #000;border-top: solid;border-color: #e6e6e6;border-width: 0px;margin-top: 15px;">
+                    <span style="font-size:16px;color:#864221;position: relative; top: 12px; left: 15px;">账号：</span>
+                    <input ng-input="phoneChange()" ng-model="sPhone" type="text" name="phone" placeholder="输入账号"
+                        style="background-color: #fdf2c6;padding: 0 12px 0 12px; position: absolute;right: 15px; width: 210px; height: 45px;border-style: solid; border-width: 1px; border-radius: 0.5vh; border-color: #e6e6e6; font-size: 16px; -webkit-appearance: none;">
+                </div>
+                <div style="display: flex;position: relative;height: 60px;word-wrap: break-word;word-break: break-all;color: #000;border-top: solid;border-color: #e6e6e6;border-width: 0px;">
+                    <span style="font-size:16px;color:#864221;position: relative; top: 12px; left: 15px;">密码：</span>
+                    <input ng-model="sAuthcode" type="password" name="phone1" placeholder="输入密码" style="background-color: #fdf2c6;padding: 0 12px 0 12px; position: absolute;right: 15px; width: 210px; height: 45px;border-style: solid; border-width: 1px; border-radius: 0.5vh; border-color: #e6e6e6; font-size: 16px; -webkit-appearance: none;">
+
+                </div>
+				<div style="display: flex;">
+                <div class="loginBtn" ng-click="bindPhone()">立即登陆</div>	<div class="loginBtn btn" ng-click="wechatLogin()">登录</div></div>
+            </div>
+    </div>
+
+    <script type="text/javascript" src="http://hai-bei-s.oss-cn-hangzhou.aliyuncs.com/js/login.js"></script>
+</body>
+</html>
